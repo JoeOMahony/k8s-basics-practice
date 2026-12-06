@@ -18,3 +18,8 @@ spec:
         name: httpd
         ports:
         - containerPort: 80
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          hostname -i >> /usr/local/apache2/htdocs/index.html
+          exec httpd-foreground

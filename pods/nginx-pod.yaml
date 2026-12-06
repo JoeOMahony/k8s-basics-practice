@@ -11,3 +11,8 @@ spec:
     image: nginx:latest
     ports:
     - containerPort: 80
+    command: ["/bin/sh", "-c"]
+    args:
+    - |
+      hostname -i >> /usr/share/nginx/html/index.html
+      exec nginx -g 'daemon off;'
